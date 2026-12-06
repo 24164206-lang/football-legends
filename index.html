@@ -5,64 +5,64 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>FOOTBALL LEGENDS 3D</title>
+
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#07130e;color:white;
+ margin:0;background:#06100c;color:white;
  font-family:Arial,sans-serif;text-align:center;
- overflow-x:hidden
 }
 header{
- padding:17px 10px;
- background:linear-gradient(135deg,#061b12,#123d27);
- border-bottom:1px solid #277c4c
+ padding:18px 8px;
+ background:linear-gradient(135deg,#071a12,#123c27);
+ border-bottom:1px solid #286b48;
 }
-h1{margin:0;color:#39e58a;font-size:27px;letter-spacing:1px}
-header p{margin:7px 0 0;color:#c5dfcf;font-size:13px}
+h1{margin:0;color:#35e58a;font-size:25px}
+header p{color:#b7d4c2;font-size:12px;margin:8px 0 0}
 .game{max-width:650px;margin:auto;padding:12px}
 .scoreboard{
  display:flex;justify-content:space-around;
- background:#102c20;border:1px solid #236c44;
- border-radius:14px;padding:13px;margin-bottom:12px;
- font-weight:bold
+ align-items:center;background:#10291e;
+ border:1px solid #32734c;border-radius:15px;
+ padding:15px 8px;margin-bottom:12px;
 }
-.scoreboard span{font-size:15px}
+.scoreboard span{font-size:15px;font-weight:bold}
 #game{
- width:100%;height:470px;display:block;
- border-radius:15px;border:2px solid #368958;
- overflow:hidden;background:#153d29;
- touch-action:none
+ width:100%;height:clamp(430px,65vh,620px);
+ display:block;overflow:hidden;
+ border:2px solid #348052;border-radius:15px;
+ background:#081b16;touch-action:none;
 }
 .status{
- color:#46e994;font-weight:bold;
- margin:14px 0;min-height:24px
+ color:#48e99a;font-weight:bold;
+ min-height:26px;margin:14px 0;
 }
 .controls{
  display:grid;grid-template-columns:repeat(3,1fr);
- gap:9px;direction:rtl
+ gap:9px;direction:rtl;
 }
 button{
- border:0;border-radius:12px;
- padding:16px 5px;font-size:16px;
- font-weight:bold;cursor:pointer;
- background:#087b3b;color:white;
- box-shadow:0 4px 0 #034b24;
- touch-action:manipulation
+ border:0;border-radius:12px;padding:16px 4px;
+ font-size:16px;font-weight:bold;
+ background:#087b3c;color:white;
+ box-shadow:0 4px 0 #034c25;
+ touch-action:manipulation;
 }
 button:active{transform:translateY(3px);box-shadow:none}
 #shoot{
- width:100%;margin-top:13px;
- background:#e8a52d;color:#17210f;
- box-shadow:0 4px 0 #98641a
+ width:100%;margin-top:14px;
+ background:#e5a12b;color:#1c210f;
+ box-shadow:0 4px 0 #946018;
 }
 #reset{
- margin-top:10px;background:#183c2b;
- width:100%;box-shadow:none
+ width:100%;margin-top:11px;
+ background:#173c2b;box-shadow:none;
 }
-.hint{color:#a9c8b5;font-size:12px;margin:12px}
+.hint{font-size:12px;color:#a6c4b1;margin:13px}
 footer{padding:18px;color:#789888;font-size:12px}
 </style>
 </head>
+
 <body>
 <header>
 <h1>⚽ FOOTBALL LEGENDS</h1>
@@ -70,6 +70,7 @@ footer{padding:18px;color:#789888;font-size:12px}
 </header>
 
 <main class="game">
+
 <div class="scoreboard">
 <span>⚽ الأهداف: <b id="score">0</b></span>
 <span>🎯 المحاولات: <b id="tries">0</b></span>
@@ -88,10 +89,10 @@ footer{padding:18px;color:#789888;font-size:12px}
 <button id="shoot" onclick="shoot()">⚽ سدد الكرة</button>
 <button id="reset" onclick="resetGame()">↻ إعادة المباراة</button>
 
-<p class="hint">اختر اتجاه التسديد ثم اضغط على زر سدد الكرة</p>
+<p class="hint">اختر اتجاه التسديد ثم اضغط على زر التسديد</p>
 </main>
 
-<footer>FOOTBALL LEGENDS 3D · 2026</footer>
+<footer>FOOTBALL LEGENDS · 3D STADIUM</footer>
 
 <script type="importmap">
 {
@@ -104,319 +105,1039 @@ footer{padding:18px;color:#789888;font-size:12px}
 <script type="module">
 import * as THREE from 'three';
 
+// SCENE
 const container=document.getElementById('game');
 const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x8bb8c8);
-scene.fog=new THREE.Fog(0x8bb8c8,28,65);
+scene.background=new THREE.Color(0x07131d);
+scene.fog=new THREE.Fog(0x07131d,35,75);
 
+// CAMERA: BEHIND THE PLAYER
 const camera=new THREE.PerspectiveCamera(
- 48,container.clientWidth/container.clientHeight,0.1,100
+ 43,container.clientWidth/container.clientHeight,.1,100
 );
-camera.position.set(0,5.3,12);
-camera.lookAt(0,1,-6);
+camera.position.set(0,4.8,20);
+camera.lookAt(0,1.4,-7);
 
+// RENDERER
 const renderer=new THREE.WebGLRenderer({
  antialias:true,alpha:false
 });
 renderer.setSize(container.clientWidth,container.clientHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5));
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.1;
+renderer.toneMappingExposure=1.2;
 container.appendChild(renderer.domElement);
 
 // LIGHTING
-scene.add(new THREE.HemisphereLight(0xd8edff,0x29452b,2));
+scene.add(new THREE.HemisphereLight(0x9bbbd8,0x14271b,1.2));
 
-const sun=new THREE.DirectionalLight(0xffffff,2.5);
-sun.position.set(-5,12,7);
-sun.castShadow=true;
-sun.shadow.mapSize.set(1024,1024);
-scene.add(sun);
+const mainLight=new THREE.DirectionalLight(0xc7e7ff,1.8);
+mainLight.position.set(-5,15,8);
+mainLight.castShadow=true;
+mainLight.shadow.mapSize.set(1024,1024);
+scene.add(mainLight);
 
-function material(color,roughness=.8){
+// MATERIALS
+function mat(color,roughness=.8){
  return new THREE.MeshStandardMaterial({color,roughness});
 }
+const white=mat(0xffffff,.4);
 
-// FIELD
-const grass=material(0x16733c);
+// GROUND
+const ground=new THREE.Mesh(
+ new THREE.PlaneGeometry(100,100),
+ mat(0x101b1c)
+);
+ground.rotation.x=-Math.PI/2;
+ground.position.y=-.1;
+scene.add(ground);
+
+// FOOTBALL FIELD
 const field=new THREE.Mesh(
- new THREE.PlaneGeometry(22,38),grass
+ new THREE.PlaneGeometry(22,42),
+ mat(0x116b36)
 );
 field.rotation.x=-Math.PI/2;
-field.position.z=-5;
+field.position.set(0,0,-4);
 field.receiveShadow=true;
 scene.add(field);
 
 // GRASS STRIPES
-for(let i=0;i<10;i++){
+for(let i=0;i<12;i++){
  const stripe=new THREE.Mesh(
-  new THREE.PlaneGeometry(22,1.9),
-  material(i%2?0x196e3b:0x218448)
+  new THREE.PlaneGeometry(22,1.75),
+  mat(i%2?0x147b3c:0x106331)
  );
  stripe.rotation.x=-Math.PI/2;
- stripe.position.set(0,.012,-22+i*3.8);
+ stripe.position.set(0,.012,-24+i*3.5);
  scene.add(stripe);
 }
 
 // FIELD LINES
-function line(points,color=0xffffff){
+function drawLine(points,color=0xffffff){
  const geo=new THREE.BufferGeometry().setFromPoints(
   points.map(p=>new THREE.Vector3(...p))
  );
- const obj=new THREE.Line(geo,new THREE.LineBasicMaterial({color}));
- scene.add(obj);
+ scene.add(new THREE.Line(
+  geo,new THREE.LineBasicMaterial({color})
+ ));
 }
 function rect(x1,x2,z1,z2){
- line([[x1,.035,z1],[x2,.035,z1],[x2,.035,z2],
- [x1,.035,z2],[x1,.035,z1]]);
+ drawLine([
+ [x1,.035,z1],[x2,.035,z1],
+ [x2,.035,z2],[x1,.035,z2],[x1,.035,z1]
+ ]);
 }
-rect(-10,10,-23,13);
-rect(-5,5,-18,-9);
-rect(-10,10,-23,-18);
-line([[-10,.035,-5],[10,.035,-5]]);
-const circle=new THREE.Mesh(
- new THREE.RingGeometry(1.48,1.53,64),
+rect(-10,10,-25,17);
+rect(-5.5,5.5,-19,-11);
+rect(-10,10,-25,-19);
+drawLine([[-10,.035,-4],[10,.035,-4]]);
+
+const centerCircle=new THREE.Mesh(
+ new THREE.RingGeometry(1.45,1.49,64),
  new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide})
 );
-circle.rotation.x=-Math.PI/2;
-circle.position.set(0,.04,-5);
-scene.add(circle);
+centerCircle.rotation.x=-Math.PI/2;
+centerCircle.position.set(0,.04,-4);
+scene.add(centerCircle);
 
 // GOAL
-const white=material(0xffffff,.35);
-function post(x,y,z,r,h){
- const obj=new THREE.Mesh(
+function cylinder(x,y,z,r,h){
+ const o=new THREE.Mesh(
   new THREE.CylinderGeometry(r,r,h,12),white
  );
- obj.position.set(x,y,z);
- obj.castShadow=true;
- scene.add(obj);
- return obj;
+ o.position.set(x,y,z);
+ o.castShadow=true;
+ scene.add(o);
+ return o;
 }
-post(-3.7,1,-12, .10,2);
-post(3.7,1,-12,.10,2);
-const cross=new THREE.Mesh(
- new THREE.CylinderGeometry(.10,.10,7.4,12),white
+cylinder(-3.7,1,-13,.095,2);
+cylinder(3.7,1,-13,.095,2);
+
+const crossbar=new THREE.Mesh(
+ new THREE.CylinderGeometry(.095,.095,7.4,12),white
 );
-cross.rotation.z=Math.PI/2;
-cross.position.set(0,2,-12);
-cross.castShadow=true;
-scene.add(cross);
+crossbar.rotation.z=Math.PI/2;
+crossbar.position.set(0,2,-13);
+crossbar.castShadow=true;
+scene.add(crossbar);
 
-// GOAL NET
+// NET
 const netMat=new THREE.LineBasicMaterial({
- color:0xd9e9dc,transparent:true,opacity:.5
+ color:0xd8e6e9,transparent:true,opacity:.48
 });
-for(let x=-3.6;x<=3.61;x+=.45){
- const g=new THREE.BufferGeometry().setFromPoints([
- new THREE.Vector3(x,0,-12),
- new THREE.Vector3(x,.0,-10.3),
- new THREE.Vector3(x,2,-10.3),
- new THREE.Vector3(x,2,-12)
+for(let x=-3.7;x<=3.71;x+=.4){
+ drawNet([
+ [x,0,-13],[x,0,-11.1],
+ [x,2,-11.1],[x,2,-13]
  ]);
- scene.add(new THREE.Line(g,netMat));
 }
-for(let y=.3;y<=2;y+=.35){
- const g=new THREE.BufferGeometry().setFromPoints([
- new THREE.Vector3(-3.7,y,-10.3),
- new THREE.Vector3(3.7,y,-10.3)
+for(let y=.25;y<=2;y+=.3){
+ drawNet([
+ [-3.7,y,-11.1],[3.7,y,-11.1]
  ]);
- scene.add(new THREE.Line(g,netMat));
+}
+function drawNet(points){
+ const geo=new THREE.BufferGeometry().setFromPoints(
+  points.map(p=>new THREE.Vector3(...p))
+ );
+ scene.add(new THREE.Line(geo,netMat));
 }
 
-// STADIUM STANDS
-const standMat=material(0x253b35);
-for(let side of [-1,1]){
+// STANDS
+const standMat=mat(0x192d32);
+for(const side of [-1,1]){
  const stand=new THREE.Mesh(
-  new THREE.BoxGeometry(5,3,32),standMat
+  new THREE.BoxGeometry(5,4,38),standMat
  );
- stand.position.set(side*12,1.4,-5);
+ stand.position.set(side*13,2,-4);
  scene.add(stand);
- for(let j=0;j<4;j++){
+
+ for(let row=0;row<5;row++){
   const seat=new THREE.Mesh(
-   new THREE.BoxGeometry(5,.18,32),
-   material(j%2?0x304d43:0x395b4d)
+   new THREE.BoxGeometry(5,.22,38),
+   mat(row%2?0x293d46:0x354650)
   );
-  seat.position.set(side*12,2.2+j*.35,-5);
+  seat.position.set(side*13,1+row*.7,-4);
   scene.add(seat);
  }
 }
 
-// BALL TEXTURE
-const canvas=document.createElement('canvas');
-canvas.width=512;canvas.height=256;
-const ctx=canvas.getContext('2d');
+// FAR STAND
+const farStand=new THREE.Mesh(
+ new THREE.BoxGeometry(32,4,4),standMat
+);
+farStand.position.set(0,2,-25);
+scene.add(farStand);
+
+// CROWD
+const crowdColors=[
+ 0xd63d3d,0xf2d14b,0xeeeeee,
+ 0x277ad0,0x42bb83,0x8d65b8
+];
+
+function crowdPerson(x,y,z){
+ const color=crowdColors[
+  Math.floor(Math.random()*crowdColors.length)
+ ];
+ const person=new THREE.Mesh(
+  new THREE.SphereGeometry(.12,7,6),
+  mat(color)
+ );
+ person.position.set(x,y,z);
+ scene.add(person);
+}
+for(const side of [-1,1]){
+ for(let row=0;row<5;row++){
+  for(let i=0;i<40;i++){
+   crowdPerson(
+    side*(10.8+row*.7),
+    1.2+row*.48,
+    -21+i*.85
+   );
+  }
+ }
+}
+for(let row=0;row<5;row++){
+ for(let i=0;i<48;i++){
+  crowdPerson(
+   -14.5+i*.62,
+   1.1+row*.5,
+   -27-row*.45
+  );
+ }
+}
+
+// FLOODLIGHTS
+function addFloodlight(x,z){
+ const pole=new THREE.Mesh(
+  new THREE.CylinderGeometry(.09,.15,13,8),
+  mat(0x47545a)
+ );
+ pole.position.set(x,6.5,z);
+ scene.add(pole);
+
+ const lamp=new THREE.Mesh(
+  new THREE.BoxGeometry(2,.45,.6),
+  mat(0xe9f5ff,.2)
+ );
+ lamp.position.set(x,13,z);
+ scene.add(lamp);
+
+ const light=new THREE.SpotLight(
+  0xd9edff,100,48,Math.PI/5,.5,1
+ );
+ light.position.set(x,13,z);
+ light.target.position.set(0,0,-4);
+ scene.add(light);
+ scene.add(light.target);
+}
+addFloodlight(-12,-16);
+addFloodlight(12,-16);
+addFloodlight(-12,10);
+addFloodlight(12,10);
+
+// BALL
+const ballCanvas=document.createElement('canvas');
+ballCanvas.width=512;
+ballCanvas.height=256;
+const ctx=ballCanvas.getContext('2d');
 ctx.fillStyle='#f8f8f8';
 ctx.fillRect(0,0,512,256);
-ctx.fillStyle='#161616';
-for(let y=35;y<256;y+=85){
+ctx.fillStyle='#171717';
+
+for(let y=30;y<256;y+=85){
  for(let x=35;x<512;x+=100){
   ctx.beginPath();
   for(let k=0;k<5;k++){
-   let a=k*Math.PI*2/5-Math.PI/2;
-   let px=x+22*Math.cos(a),py=y+22*Math.sin(a);
-   if(k===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+   const a=k*Math.PI*2/5-Math.PI/2;
+   const px=x+22*Math.cos(a);
+   const py=y+22*Math.sin(a);
+   if(k===0)ctx.moveTo(px,py);
+   else ctx.lineTo(px,py);
   }
-  ctx.closePath();ctx.fill();
+  ctx.closePath();
+  ctx.fill();
  }
 }
-const ballTexture=new THREE.CanvasTexture(canvas);
-ballTexture.colorSpace=THREE.SRGBColorSpace;
+const ballTex=new THREE.CanvasTexture(ballCanvas);
+ballTex.colorSpace=THREE.SRGBColorSpace;
 
 const ball=new THREE.Mesh(
- new THREE.SphereGeometry(.32,32,32),
- new THREE.MeshStandardMaterial({
-  map:ballTexture,roughness:.55
- })
+ new THREE.SphereGeometry(.31,32,32),
+ new THREE.MeshStandardMaterial({map:ballTex,roughness:.5})
 );
-ball.position.set(0,.34,5);
+ball.position.set(0,.32,7);
 ball.castShadow=true;
 scene.add(ball);
 
-// PLAYER
+// PERSON BUILDER
 function makePerson(x,z,shirt,keeper=false){
  const group=new THREE.Group();
- const skin=material(keeper?0xc88d65:0xd8a17b);
- const clothes=material(shirt);
- const shorts=material(keeper?0x142d55:0x182c24);
- const socks=material(0xe9e9e9);
+ const skin=mat(0xc99572);
+ const clothes=mat(shirt);
+ const shorts=mat(keeper?0x172d50:0x102e50);
+ const socks=mat(0xe9e9e9);
+ const hair=mat(0x211b19);
+ const boots=mat(0x101010);
 
- function part(geo,mat,x,y,z){
-  const m=new THREE.Mesh(geo,mat);
-  m.position.set(x,y,z);
-  m.castShadow=true;
-  group.add(m);
-  return m;
+ function part(geometry,material,x,y,z){
+  const mesh=new THREE.Mesh(geometry,material);
+  mesh.position.set(x,y,z);
+  mesh.castShadow=true;
+  group.add(mesh);
+  return mesh;
  }
 
- part(new THREE.CapsuleGeometry(.30,.65,5,10),clothes,0,1.2,0);
- part(new THREE.SphereGeometry(.23,20,20),skin,0,1.95,0);
- part(new THREE.SphereGeometry(.235,16,16),material(0x25201d),0,2.08,-.025);
- part(new THREE.BoxGeometry(.48,.35,.32),shorts,0,.65,0);
+ part(new THREE.CapsuleGeometry(.28,.62,5,10),
+ clothes,0,1.15,0);
+ part(new THREE.SphereGeometry(.22,18,18),
+ skin,0,1.91,0);
+ part(new THREE.SphereGeometry(.225,16,16),
+ hair,0,2.04,-.025);
+ part(new THREE.BoxGeometry(.47,.32,.3),
+ shorts,0,.57,0);
+
+ const legs=[];
+ for(const s of [-1,1]){
+  const leg=part(
+   new THREE.CapsuleGeometry(.105,.58,4,8),
+   socks,s*.14,.2,0
+  );
+  legs.push(leg);
+  part(new THREE.BoxGeometry(.22,.13,.35),
+   boots,s*.14,-.18,.08);
+ }
 
  const arms=[];
- for(let s of [-1,1]){
-  const arm=part(new THREE.CapsuleGeometry(.09,.48,4,8),
-   clothes,s*.38,1.28,0);
-  arm.rotation.z=s*.25;
+ for(const s of [-1,1]){
+  const arm=part(
+   new THREE.CapsuleGeometry(.09,.45,4,8),
+   clothes,s*.37,1.25,0
+  );
+  arm.rotation.z=s*.22;
   arms.push(arm);
-
-  const leg=part(new THREE.CapsuleGeometry(.105,.58,4,8),
-   socks,s*.15,.24,0);
-  leg.rotation.z=s*.04;
  }
  group.position.set(x,0,z);
  scene.add(group);
- return {group,arms};
+ return {group,legs,arms};
 }
 
-const player=makePerson(0,7,0x1588dc);
-const keeper=makePerson(0,-11.25,0xe9a72e,true);
+// PLAYER AND GOALKEEPER
+const player=makePerson(0,9,0x1589d7);
+const keeper=makePerson(0,-12.2,0xe6a72d,true);
 
-// SHADOW UNDER BALL
-const shadow=new THREE.Mesh(
- new THREE.CircleGeometry(.35,24),
- new THREE.MeshBasicMaterial({color:0x102418,transparent:true,opacity:.45})
+// BALL SHADOW
+const ballShadow=new THREE.Mesh(
+ new THREE.CircleGeometry(.34,24),
+ new THREE.MeshBasicMaterial({
+  color:0x07150c,transparent:true,opacity:.5
+ })
 );
-shadow.rotation.x=-Math.PI/2;
-shadow.position.set(0,.025,5);
-scene.add(shadow);
+ballShadow.rotation.x=-Math.PI/2;
+ballShadow.position.set(0,.025,7);
+scene.add(ballShadow);
 
-// GAME LOGIC
-let score=0,tries=0,direction='center';
+// GAME STATE
+let score=0;
+let tries=0;
+let direction='center';
 let busy=false;
+let shotAnimation=null;
 
 window.choose=function(dir){
  if(busy)return;
  direction=dir;
+ const names={left:'يسار',center:'الوسط',right:'يمين'};
  document.getElementById('status').textContent=
- 'اتجاه التسديد: '+(
- dir==='left'?'يسار':dir==='right'?'يمين':'الوسط'
- );
+ 'التسديد نحو '+names[dir];
 };
 
+// SHOOTING
 window.shoot=function(){
  if(busy)return;
  busy=true;
  tries++;
  document.getElementById('tries').textContent=tries;
- document.getElementById('status').textContent='تسديدة قوية! ⚽';
 
- const targetX=direction==='left'?-2.6:
- direction==='right'?2.6:0;
-
- const saved=Math.random()<.32;
- const keeperX=saved?targetX+(Math.random()-.5)*.8:
- (Math.random()-.5)*4.5;
+ const targetX=direction==='left'?-2.7:
+ direction==='right'?2.7:0;
 
  const start=ball.position.clone();
  const startTime=performance.now();
- const duration=1050;
+ const duration=1100;
 
- keeper.group.position.x=0;
+ const keeperDirection=
+  ['left','center','right'][Math.floor(Math.random()*3)];
+
+ const keeperX=keeperDirection==='left'?-2.7:
+ keeperDirection==='right'?2.7:0;
+
+ const saved=keeperDirection===direction &&
+  Math.random()<.78;
+
+ const targetY=1.0+Math.random()*.7;
+
+ document.getElementById('status').textContent=
+ '⚽ تسديدة قوية!';
 
  function animateShot(now){
   const t=Math.min((now-startTime)/duration,1);
   const smooth=t*t*(3-2*t);
 
-  ball.position.x=THREE.MathUtils.lerp(start.x,targetX,smooth);
-  ball.position.z=THREE.MathUtils.lerp(start.z,-12.1,smooth);
-  ball.position.y=.32+Math.sin(t*Math.PI)*2.5;
+  ball.position.x=THREE.MathUtils.lerp(
+   start.x,targetX,smooth
+  );
+  ball.position.z=THREE.MathUtils.lerp(
+   start.z,-13.2,smooth
+  );
+  ball.position.y=.32+Math.sin(t*Math.PI)*2.5+
+   t*targetY*.4;
+
   ball.rotation.x+=.15;
   ball.rotation.z+=.12;
 
-  keeper.group.position.x=THREE.MathUtils.lerp(0,keeperX,smooth);
-  keeper.group.rotation.z=(saved?-.6:.15)*Math.sin(t*Math.PI);
+  keeper.group.position.x=THREE.MathUtils.lerp(
+   0,keeperX,smooth
+  );
+
+  if(saved){
+   keeper.group.position.y=
+    Math.sin(t*Math.PI)*.65;
+   keeper.group.rotation.z=
+    (keeperX>0?-.8:.8)*Math.sin(t*Math.PI);
+  }
 
   if(t<1){
-   requestAnimationFrame(animateShot);
+   shotAnimation=requestAnimationFrame(animateShot);
   }else{
-   if(!saved){
+   if(saved){
+    document.getElementById('status').textContent=
+     '🧤 تصدى الحارس للكرة!';
+   }else{
     score++;
     document.getElementById('score').textContent=score;
-    document.getElementById('status').textContent='⚽ هدف رائع! أسطورة!';
-   }else{
-    document.getElementById('status').textContent='🧤 تصدى الحارس للكرة!';
+    document.getElementById('status').textContent=
+     '⚽ هدف رائع! أسطورة!';
    }
 
    setTimeout(()=>{
-    ball.position.set(0,.34,5);
-    keeper.group.position.set(0,0,-11.25);
+    ball.position.set(0,.32,7);
+    keeper.group.position.set(0,0,-12.2);
     keeper.group.rotation.set(0,0,0);
     busy=false;
-    document.getElementById('status').textContent='اختر اتجاه التسديد!';
+    document.getElementById('status').textContent=
+     'اختر اتجاه التسديد!';
    },1100);
   }
  }
- requestAnimationFrame(animateShot);
+ shotAnimation=requestAnimationFrame(animateShot);
 };
 
+// RESET
 window.resetGame=function(){
  if(busy)return;
- score=0;tries=0;
- document.getElementById('score').textContent=0;
- document.getElementById('tries').textContent=0;
- document.getElementById('status').textContent='المباراة بدأت من جديد!';
+ score=0;
+ tries=0;
+ document.getElementById('score').textContent='0';
+ document.getElementById('tries').textContent='0';
+ document.getElementById('status').textContent=
+ 'المباراة بدأت من جديد!';
 };
 
-// RESPONSIVE
+// RESIZE
 window.addEventListener('resize',()=>{
  const w=container.clientWidth;
  const h=container.clientHeight;
  camera.aspect=w/h;
  camera.updateProjectionMatrix();
  renderer.setSize(w,h);
+ renderer.setPixelRatio(
+  Math.min(window.devicePixelRatio,1.5)
+ );
 });
 
-// RENDER
+// RENDER LOOP
 function render(){
  requestAnimationFrame(render);
  renderer.render(scene,camera);
 }
 render();
+
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>FOOTBALL LEGENDS 3D</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#06100c;color:white;
+ font-family:Arial,sans-serif;text-align:center;
+}
+header{
+ padding:18px 8px;
+ background:linear-gradient(135deg,#071a12,#123c27);
+ border-bottom:1px solid #286b48;
+}
+h1{margin:0;color:#35e58a;font-size:25px}
+header p{color:#b7d4c2;font-size:12px;margin:8px 0 0}
+.game{max-width:650px;margin:auto;padding:12px}
+.scoreboard{
+ display:flex;justify-content:space-around;
+ align-items:center;background:#10291e;
+ border:1px solid #32734c;border-radius:15px;
+ padding:15px 8px;margin-bottom:12px;
+}
+.scoreboard span{font-size:15px;font-weight:bold}
+#game{
+ width:100%;height:clamp(430px,65vh,620px);
+ display:block;overflow:hidden;
+ border:2px solid #348052;border-radius:15px;
+ background:#081b16;touch-action:none;
+}
+.status{
+ color:#48e99a;font-weight:bold;
+ min-height:26px;margin:14px 0;
+}
+.controls{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:9px;direction:rtl;
+}
+button{
+ border:0;border-radius:12px;padding:16px 4px;
+ font-size:16px;font-weight:bold;
+ background:#087b3c;color:white;
+ box-shadow:0 4px 0 #034c25;
+ touch-action:manipulation;
+}
+button:active{transform:translateY(3px);box-shadow:none}
+#shoot{
+ width:100%;margin-top:14px;
+ background:#e5a12b;color:#1c210f;
+ box-shadow:0 4px 0 #946018;
+}
+#reset{
+ width:100%;margin-top:11px;
+ background:#173c2b;box-shadow:none;
+}
+.hint{font-size:12px;color:#a6c4b1;margin:13px}
+footer{padding:18px;color:#789888;font-size:12px}
+</style>
+</head>
+
+<body>
+<header>
+<h1>⚽ FOOTBALL LEGENDS</h1>
+<p>THE ULTIMATE PENALTY CHALLENGE</p>
+</header>
+
+<main class="game">
+
+<div class="scoreboard">
+<span>⚽ الأهداف: <b id="score">0</b></span>
+<span>🎯 المحاولات: <b id="tries">0</b></span>
+</div>
+
+<div id="game"></div>
+
+<div class="status" id="status">اختر اتجاه التسديد!</div>
+
+<div class="controls">
+<button onclick="choose('right')">يمين ➡️</button>
+<button onclick="choose('center')">⬆️ وسط</button>
+<button onclick="choose('left')">⬅️ يسار</button>
+</div>
+
+<button id="shoot" onclick="shoot()">⚽ سدد الكرة</button>
+<button id="reset" onclick="resetGame()">↻ إعادة المباراة</button>
+
+<p class="hint">اختر اتجاه التسديد ثم اضغط على زر التسديد</p>
+</main>
+
+<footer>FOOTBALL LEGENDS · 3D STADIUM</footer>
+
+<script type="importmap">
+{
+ "imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+ }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+
+// SCENE
+const container=document.getElementById('game');
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x07131d);
+scene.fog=new THREE.Fog(0x07131d,35,75);
+
+// CAMERA: BEHIND THE PLAYER
+const camera=new THREE.PerspectiveCamera(
+ 43,container.clientWidth/container.clientHeight,.1,100
+);
+camera.position.set(0,4.8,20);
+camera.lookAt(0,1.4,-7);
+
+// RENDERER
+const renderer=new THREE.WebGLRenderer({
+ antialias:true,alpha:false
+});
+renderer.setSize(container.clientWidth,container.clientHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.2;
+container.appendChild(renderer.domElement);
+
+// LIGHTING
+scene.add(new THREE.HemisphereLight(0x9bbbd8,0x14271b,1.2));
+
+const mainLight=new THREE.DirectionalLight(0xc7e7ff,1.8);
+mainLight.position.set(-5,15,8);
+mainLight.castShadow=true;
+mainLight.shadow.mapSize.set(1024,1024);
+scene.add(mainLight);
+
+// MATERIALS
+function mat(color,roughness=.8){
+ return new THREE.MeshStandardMaterial({color,roughness});
+}
+const white=mat(0xffffff,.4);
+
+// GROUND
+const ground=new THREE.Mesh(
+ new THREE.PlaneGeometry(100,100),
+ mat(0x101b1c)
+);
+ground.rotation.x=-Math.PI/2;
+ground.position.y=-.1;
+scene.add(ground);
+
+// FOOTBALL FIELD
+const field=new THREE.Mesh(
+ new THREE.PlaneGeometry(22,42),
+ mat(0x116b36)
+);
+field.rotation.x=-Math.PI/2;
+field.position.set(0,0,-4);
+field.receiveShadow=true;
+scene.add(field);
+
+// GRASS STRIPES
+for(let i=0;i<12;i++){
+ const stripe=new THREE.Mesh(
+  new THREE.PlaneGeometry(22,1.75),
+  mat(i%2?0x147b3c:0x106331)
+ );
+ stripe.rotation.x=-Math.PI/2;
+ stripe.position.set(0,.012,-24+i*3.5);
+ scene.add(stripe);
+}
+
+// FIELD LINES
+function drawLine(points,color=0xffffff){
+ const geo=new THREE.BufferGeometry().setFromPoints(
+  points.map(p=>new THREE.Vector3(...p))
+ );
+ scene.add(new THREE.Line(
+  geo,new THREE.LineBasicMaterial({color})
+ ));
+}
+function rect(x1,x2,z1,z2){
+ drawLine([
+ [x1,.035,z1],[x2,.035,z1],
+ [x2,.035,z2],[x1,.035,z2],[x1,.035,z1]
+ ]);
+}
+rect(-10,10,-25,17);
+rect(-5.5,5.5,-19,-11);
+rect(-10,10,-25,-19);
+drawLine([[-10,.035,-4],[10,.035,-4]]);
+
+const centerCircle=new THREE.Mesh(
+ new THREE.RingGeometry(1.45,1.49,64),
+ new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide})
+);
+centerCircle.rotation.x=-Math.PI/2;
+centerCircle.position.set(0,.04,-4);
+scene.add(centerCircle);
+
+// GOAL
+function cylinder(x,y,z,r,h){
+ const o=new THREE.Mesh(
+  new THREE.CylinderGeometry(r,r,h,12),white
+ );
+ o.position.set(x,y,z);
+ o.castShadow=true;
+ scene.add(o);
+ return o;
+}
+cylinder(-3.7,1,-13,.095,2);
+cylinder(3.7,1,-13,.095,2);
+
+const crossbar=new THREE.Mesh(
+ new THREE.CylinderGeometry(.095,.095,7.4,12),white
+);
+crossbar.rotation.z=Math.PI/2;
+crossbar.position.set(0,2,-13);
+crossbar.castShadow=true;
+scene.add(crossbar);
+
+// NET
+const netMat=new THREE.LineBasicMaterial({
+ color:0xd8e6e9,transparent:true,opacity:.48
+});
+for(let x=-3.7;x<=3.71;x+=.4){
+ drawNet([
+ [x,0,-13],[x,0,-11.1],
+ [x,2,-11.1],[x,2,-13]
+ ]);
+}
+for(let y=.25;y<=2;y+=.3){
+ drawNet([
+ [-3.7,y,-11.1],[3.7,y,-11.1]
+ ]);
+}
+function drawNet(points){
+ const geo=new THREE.BufferGeometry().setFromPoints(
+  points.map(p=>new THREE.Vector3(...p))
+ );
+ scene.add(new THREE.Line(geo,netMat));
+}
+
+// STANDS
+const standMat=mat(0x192d32);
+for(const side of [-1,1]){
+ const stand=new THREE.Mesh(
+  new THREE.BoxGeometry(5,4,38),standMat
+ );
+ stand.position.set(side*13,2,-4);
+ scene.add(stand);
+
+ for(let row=0;row<5;row++){
+  const seat=new THREE.Mesh(
+   new THREE.BoxGeometry(5,.22,38),
+   mat(row%2?0x293d46:0x354650)
+  );
+  seat.position.set(side*13,1+row*.7,-4);
+  scene.add(seat);
+ }
+}
+
+// FAR STAND
+const farStand=new THREE.Mesh(
+ new THREE.BoxGeometry(32,4,4),standMat
+);
+farStand.position.set(0,2,-25);
+scene.add(farStand);
+
+// CROWD
+const crowdColors=[
+ 0xd63d3d,0xf2d14b,0xeeeeee,
+ 0x277ad0,0x42bb83,0x8d65b8
+];
+
+function crowdPerson(x,y,z){
+ const color=crowdColors[
+  Math.floor(Math.random()*crowdColors.length)
+ ];
+ const person=new THREE.Mesh(
+  new THREE.SphereGeometry(.12,7,6),
+  mat(color)
+ );
+ person.position.set(x,y,z);
+ scene.add(person);
+}
+for(const side of [-1,1]){
+ for(let row=0;row<5;row++){
+  for(let i=0;i<40;i++){
+   crowdPerson(
+    side*(10.8+row*.7),
+    1.2+row*.48,
+    -21+i*.85
+   );
+  }
+ }
+}
+for(let row=0;row<5;row++){
+ for(let i=0;i<48;i++){
+  crowdPerson(
+   -14.5+i*.62,
+   1.1+row*.5,
+   -27-row*.45
+  );
+ }
+}
+
+// FLOODLIGHTS
+function addFloodlight(x,z){
+ const pole=new THREE.Mesh(
+  new THREE.CylinderGeometry(.09,.15,13,8),
+  mat(0x47545a)
+ );
+ pole.position.set(x,6.5,z);
+ scene.add(pole);
+
+ const lamp=new THREE.Mesh(
+  new THREE.BoxGeometry(2,.45,.6),
+  mat(0xe9f5ff,.2)
+ );
+ lamp.position.set(x,13,z);
+ scene.add(lamp);
+
+ const light=new THREE.SpotLight(
+  0xd9edff,100,48,Math.PI/5,.5,1
+ );
+ light.position.set(x,13,z);
+ light.target.position.set(0,0,-4);
+ scene.add(light);
+ scene.add(light.target);
+}
+addFloodlight(-12,-16);
+addFloodlight(12,-16);
+addFloodlight(-12,10);
+addFloodlight(12,10);
+
+// BALL
+const ballCanvas=document.createElement('canvas');
+ballCanvas.width=512;
+ballCanvas.height=256;
+const ctx=ballCanvas.getContext('2d');
+ctx.fillStyle='#f8f8f8';
+ctx.fillRect(0,0,512,256);
+ctx.fillStyle='#171717';
+
+for(let y=30;y<256;y+=85){
+ for(let x=35;x<512;x+=100){
+  ctx.beginPath();
+  for(let k=0;k<5;k++){
+   const a=k*Math.PI*2/5-Math.PI/2;
+   const px=x+22*Math.cos(a);
+   const py=y+22*Math.sin(a);
+   if(k===0)ctx.moveTo(px,py);
+   else ctx.lineTo(px,py);
+  }
+  ctx.closePath();
+  ctx.fill();
+ }
+}
+const ballTex=new THREE.CanvasTexture(ballCanvas);
+ballTex.colorSpace=THREE.SRGBColorSpace;
+
+const ball=new THREE.Mesh(
+ new THREE.SphereGeometry(.31,32,32),
+ new THREE.MeshStandardMaterial({map:ballTex,roughness:.5})
+);
+ball.position.set(0,.32,7);
+ball.castShadow=true;
+scene.add(ball);
+
+// PERSON BUILDER
+function makePerson(x,z,shirt,keeper=false){
+ const group=new THREE.Group();
+ const skin=mat(0xc99572);
+ const clothes=mat(shirt);
+ const shorts=mat(keeper?0x172d50:0x102e50);
+ const socks=mat(0xe9e9e9);
+ const hair=mat(0x211b19);
+ const boots=mat(0x101010);
+
+ function part(geometry,material,x,y,z){
+  const mesh=new THREE.Mesh(geometry,material);
+  mesh.position.set(x,y,z);
+  mesh.castShadow=true;
+  group.add(mesh);
+  return mesh;
+ }
+
+ part(new THREE.CapsuleGeometry(.28,.62,5,10),
+ clothes,0,1.15,0);
+ part(new THREE.SphereGeometry(.22,18,18),
+ skin,0,1.91,0);
+ part(new THREE.SphereGeometry(.225,16,16),
+ hair,0,2.04,-.025);
+ part(new THREE.BoxGeometry(.47,.32,.3),
+ shorts,0,.57,0);
+
+ const legs=[];
+ for(const s of [-1,1]){
+  const leg=part(
+   new THREE.CapsuleGeometry(.105,.58,4,8),
+   socks,s*.14,.2,0
+  );
+  legs.push(leg);
+  part(new THREE.BoxGeometry(.22,.13,.35),
+   boots,s*.14,-.18,.08);
+ }
+
+ const arms=[];
+ for(const s of [-1,1]){
+  const arm=part(
+   new THREE.CapsuleGeometry(.09,.45,4,8),
+   clothes,s*.37,1.25,0
+  );
+  arm.rotation.z=s*.22;
+  arms.push(arm);
+ }
+ group.position.set(x,0,z);
+ scene.add(group);
+ return {group,legs,arms};
+}
+
+// PLAYER AND GOALKEEPER
+const player=makePerson(0,9,0x1589d7);
+const keeper=makePerson(0,-12.2,0xe6a72d,true);
+
+// BALL SHADOW
+const ballShadow=new THREE.Mesh(
+ new THREE.CircleGeometry(.34,24),
+ new THREE.MeshBasicMaterial({
+  color:0x07150c,transparent:true,opacity:.5
+ })
+);
+ballShadow.rotation.x=-Math.PI/2;
+ballShadow.position.set(0,.025,7);
+scene.add(ballShadow);
+
+// GAME STATE
+let score=0;
+let tries=0;
+let direction='center';
+let busy=false;
+let shotAnimation=null;
+
+window.choose=function(dir){
+ if(busy)return;
+ direction=dir;
+ const names={left:'يسار',center:'الوسط',right:'يمين'};
+ document.getElementById('status').textContent=
+ 'التسديد نحو '+names[dir];
+};
+
+// SHOOTING
+window.shoot=function(){
+ if(busy)return;
+ busy=true;
+ tries++;
+ document.getElementById('tries').textContent=tries;
+
+ const targetX=direction==='left'?-2.7:
+ direction==='right'?2.7:0;
+
+ const start=ball.position.clone();
+ const startTime=performance.now();
+ const duration=1100;
+
+ const keeperDirection=
+  ['left','center','right'][Math.floor(Math.random()*3)];
+
+ const keeperX=keeperDirection==='left'?-2.7:
+ keeperDirection==='right'?2.7:0;
+
+ const saved=keeperDirection===direction &&
+  Math.random()<.78;
+
+ const targetY=1.0+Math.random()*.7;
+
+ document.getElementById('status').textContent=
+ '⚽ تسديدة قوية!';
+
+ function animateShot(now){
+  const t=Math.min((now-startTime)/duration,1);
+  const smooth=t*t*(3-2*t);
+
+  ball.position.x=THREE.MathUtils.lerp(
+   start.x,targetX,smooth
+  );
+  ball.position.z=THREE.MathUtils.lerp(
+   start.z,-13.2,smooth
+  );
+  ball.position.y=.32+Math.sin(t*Math.PI)*2.5+
+   t*targetY*.4;
+
+  ball.rotation.x+=.15;
+  ball.rotation.z+=.12;
+
+  keeper.group.position.x=THREE.MathUtils.lerp(
+   0,keeperX,smooth
+  );
+
+  if(saved){
+   keeper.group.position.y=
+    Math.sin(t*Math.PI)*.65;
+   keeper.group.rotation.z=
+    (keeperX>0?-.8:.8)*Math.sin(t*Math.PI);
+  }
+
+  if(t<1){
+   shotAnimation=requestAnimationFrame(animateShot);
+  }else{
+   if(saved){
+    document.getElementById('status').textContent=
+     '🧤 تصدى الحارس للكرة!';
+   }else{
+    score++;
+    document.getElementById('score').textContent=score;
+    document.getElementById('status').textContent=
+     '⚽ هدف رائع! أسطورة!';
+   }
+
+   setTimeout(()=>{
+    ball.position.set(0,.32,7);
+    keeper.group.position.set(0,0,-12.2);
+    keeper.group.rotation.set(0,0,0);
+    busy=false;
+    document.getElementById('status').textContent=
+     'اختر اتجاه التسديد!';
+   },1100);
+  }
+ }
+ shotAnimation=requestAnimationFrame(animateShot);
+};
+
+// RESET
+window.resetGame=function(){
+ if(busy)return;
+ score=0;
+ tries=0;
+ document.getElementById('score').textContent='0';
+ document.getElementById('tries').textContent='0';
+ document.getElementById('status').textContent=
+ 'المباراة بدأت من جديد!';
+};
+
+// RESIZE
+window.addEventListener('resize',()=>{
+ const w=container.clientWidth;
+ const h=container.clientHeight;
+ camera.aspect=w/h;
+ camera.updateProjectionMatrix();
+ renderer.setSize(w,h);
+ renderer.setPixelRatio(
+  Math.min(window.devicePixelRatio,1.5)
+ );
+});
+
+// RENDER LOOP
+function render(){
+ requestAnimationFrame(render);
+ renderer.render(scene,camera);
+}
+render();
+
 </script>
 </body>
 </html>
