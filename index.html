@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Football Legends</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101820;color:white;
+ font-family:Arial,sans-serif;text-align:center;
+}
+header{padding:20px;background:#172b24}
+h1{color:#42e695;margin:0}
+.subtitle{color:#b8c9c0;margin-top:8px}
+.game{max-width:500px;margin:20px auto;padding:12px}
+.scoreboard{
+ display:flex;justify-content:space-around;
+ background:#20372d;padding:15px;border-radius:14px;
+ margin-bottom:15px;font-weight:bold
+}
+.pitch{
+ height:430px;position:relative;overflow:hidden;
+ border:3px solid white;border-radius:10px;
+ background:repeating-linear-gradient(
+  0deg,#168447 0px,#168447 55px,
+  #13773d 55px,#13773d 110px);
+}
+.line{
+ position:absolute;border:2px solid #ffffffaa;
+ pointer-events:none
+}
+.center{
+ width:130px;height:130px;border-radius:50%;
+ top:150px;left:50%;transform:translateX(-50%)
+}
+.box-top{
+ width:65%;height:75px;top:0;left:17.5%;
+ border-top:0
+}
+.goal{
+ position:absolute;top:0;left:30%;width:40%;
+ height:40px;border:4px solid white;
+ border-top:0;background:#ffffff22
+}
+.ball{
+ position:absolute;bottom:100px;left:50%;
+ transform:translateX(-50%);
+ font-size:38px;transition:all .5s;
+}
+.player{
+ position:absolute;bottom:160px;left:50%;
+ transform:translateX(-50%);
+ font-size:48px
+}
+.message{margin:15px;color:#42e695;font-weight:bold}
+button{
+ border:0;border-radius:12px;padding:14px 20px;
+ font-size:17px;font-weight:bold;cursor:pointer;
+ background:#42e695;color:#10251b;margin:5px
+}
+button:active{transform:scale(.96)}
+.controls{display:flex;justify-content:center;flex-wrap:wrap}
+footer{color:#9aaba2;padding:20px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>⚽ FOOTBALL LEGENDS</h1>
+<div class="subtitle">كن أسطورة كرة القدم</div>
+</header>
+
+<main class="game">
+<div class="scoreboard">
+ <span>النتيجة: <b id="score">0</b></span>
+ <span>المحاولات: <b id="tries">0</b></span>
+</div>
+
+<div class="pitch" id="pitch">
+ <div class="line center"></div>
+ <div class="line box-top"></div>
+ <div class="goal"></div>
+ <div class="player">🧍🏻</div>
+ <div class="ball" id="ball">⚽</div>
+</div>
+
+<div class="message" id="message">استعد للتسديد!</div>
+
+<div class="controls">
+ <button onclick="shoot('left')">⬅️ يسار</button>
+ <button onclick="shoot('center')">⬆️ وسط</button>
+ <button onclick="shoot('right')">يمين ➡️</button>
+</div>
+<button onclick="resetGame()" style="background:#263d32;color:white">
+ إعادة اللعب ↻
+</button>
+</main>
+
+<footer>FOOTBALL LEGENDS © 2026</footer>
+
+<script>
+let score=0,tries=0,busy=false;
+
+function shoot(direction){
+ if(busy)return;
+ busy=true;
+ tries++;
+ document.getElementById('tries').textContent=tries;
+
+ const ball=document.getElementById('ball');
+ const pitch=document.getElementById('pitch');
+
+ let positions={
+  left:'20%',center:'50%',right:'80%'
+ };
+
+ ball.style.left=positions[direction];
+ ball.style.bottom='350px';
+
+ setTimeout(()=>{
+  let saved=Math.random()<0.35;
+  if(!saved){
+   score++;
+   document.getElementById('score').textContent=score;
+   document.getElementById('message').textContent='⚽ هدف رائع!';
+  }else{
+   document.getElementById('message').textContent='🧤 الحارس تصدى للكرة!';
+  }
+  setTimeout(()=>{
+   ball.style.left='50%';
+   ball.style.bottom='100px';
+   busy=false;
+  },700);
+ },500);
+}
+
+function resetGame(){
+ score=0;tries=0;busy=false;
+ document.getElementById('score').textContent=0;
+ document.getElementById('tries').textContent=0;
+ document.getElementById('message').textContent='استعد للتسديد!';
+ const ball=document.getElementById('ball');
+ ball.style.left='50%';
+ ball.style.bottom='100px';
+}
+</script>
+</body>
+</html>
