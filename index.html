@@ -3,147 +3,420 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Football Legends</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>FOOTBALL LEGENDS 3D</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#101820;color:white;
+ margin:0;background:#07130e;color:white;
  font-family:Arial,sans-serif;text-align:center;
+ overflow-x:hidden
 }
-header{padding:20px;background:#172b24}
-h1{color:#42e695;margin:0}
-.subtitle{color:#b8c9c0;margin-top:8px}
-.game{max-width:500px;margin:20px auto;padding:12px}
+header{
+ padding:17px 10px;
+ background:linear-gradient(135deg,#061b12,#123d27);
+ border-bottom:1px solid #277c4c
+}
+h1{margin:0;color:#39e58a;font-size:27px;letter-spacing:1px}
+header p{margin:7px 0 0;color:#c5dfcf;font-size:13px}
+.game{max-width:650px;margin:auto;padding:12px}
 .scoreboard{
  display:flex;justify-content:space-around;
- background:#20372d;padding:15px;border-radius:14px;
- margin-bottom:15px;font-weight:bold
+ background:#102c20;border:1px solid #236c44;
+ border-radius:14px;padding:13px;margin-bottom:12px;
+ font-weight:bold
 }
-.pitch{
- height:430px;position:relative;overflow:hidden;
- border:3px solid white;border-radius:10px;
- background:repeating-linear-gradient(
-  0deg,#168447 0px,#168447 55px,
-  #13773d 55px,#13773d 110px);
+.scoreboard span{font-size:15px}
+#game{
+ width:100%;height:470px;display:block;
+ border-radius:15px;border:2px solid #368958;
+ overflow:hidden;background:#153d29;
+ touch-action:none
 }
-.line{
- position:absolute;border:2px solid #ffffffaa;
- pointer-events:none
+.status{
+ color:#46e994;font-weight:bold;
+ margin:14px 0;min-height:24px
 }
-.center{
- width:130px;height:130px;border-radius:50%;
- top:150px;left:50%;transform:translateX(-50%)
+.controls{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:9px;direction:rtl
 }
-.box-top{
- width:65%;height:75px;top:0;left:17.5%;
- border-top:0
-}
-.goal{
- position:absolute;top:0;left:30%;width:40%;
- height:40px;border:4px solid white;
- border-top:0;background:#ffffff22
-}
-.ball{
- position:absolute;bottom:100px;left:50%;
- transform:translateX(-50%);
- font-size:38px;transition:all .5s;
-}
-.player{
- position:absolute;bottom:160px;left:50%;
- transform:translateX(-50%);
- font-size:48px
-}
-.message{margin:15px;color:#42e695;font-weight:bold}
 button{
- border:0;border-radius:12px;padding:14px 20px;
- font-size:17px;font-weight:bold;cursor:pointer;
- background:#42e695;color:#10251b;margin:5px
+ border:0;border-radius:12px;
+ padding:16px 5px;font-size:16px;
+ font-weight:bold;cursor:pointer;
+ background:#087b3b;color:white;
+ box-shadow:0 4px 0 #034b24;
+ touch-action:manipulation
 }
-button:active{transform:scale(.96)}
-.controls{display:flex;justify-content:center;flex-wrap:wrap}
-footer{color:#9aaba2;padding:20px;font-size:13px}
+button:active{transform:translateY(3px);box-shadow:none}
+#shoot{
+ width:100%;margin-top:13px;
+ background:#e8a52d;color:#17210f;
+ box-shadow:0 4px 0 #98641a
+}
+#reset{
+ margin-top:10px;background:#183c2b;
+ width:100%;box-shadow:none
+}
+.hint{color:#a9c8b5;font-size:12px;margin:12px}
+footer{padding:18px;color:#789888;font-size:12px}
 </style>
 </head>
 <body>
 <header>
 <h1>⚽ FOOTBALL LEGENDS</h1>
-<div class="subtitle">كن أسطورة كرة القدم</div>
+<p>THE ULTIMATE PENALTY CHALLENGE</p>
 </header>
 
 <main class="game">
 <div class="scoreboard">
- <span>النتيجة: <b id="score">0</b></span>
- <span>المحاولات: <b id="tries">0</b></span>
+<span>⚽ الأهداف: <b id="score">0</b></span>
+<span>🎯 المحاولات: <b id="tries">0</b></span>
 </div>
 
-<div class="pitch" id="pitch">
- <div class="line center"></div>
- <div class="line box-top"></div>
- <div class="goal"></div>
- <div class="player">🧍🏻</div>
- <div class="ball" id="ball">⚽</div>
-</div>
+<div id="game"></div>
 
-<div class="message" id="message">استعد للتسديد!</div>
+<div class="status" id="status">اختر اتجاه التسديد!</div>
 
 <div class="controls">
- <button onclick="shoot('left')">⬅️ يسار</button>
- <button onclick="shoot('center')">⬆️ وسط</button>
- <button onclick="shoot('right')">يمين ➡️</button>
+<button onclick="choose('right')">يمين ➡️</button>
+<button onclick="choose('center')">⬆️ وسط</button>
+<button onclick="choose('left')">⬅️ يسار</button>
 </div>
-<button onclick="resetGame()" style="background:#263d32;color:white">
- إعادة اللعب ↻
-</button>
+
+<button id="shoot" onclick="shoot()">⚽ سدد الكرة</button>
+<button id="reset" onclick="resetGame()">↻ إعادة المباراة</button>
+
+<p class="hint">اختر اتجاه التسديد ثم اضغط على زر سدد الكرة</p>
 </main>
 
-<footer>FOOTBALL LEGENDS © 2026</footer>
+<footer>FOOTBALL LEGENDS 3D · 2026</footer>
 
-<script>
-let score=0,tries=0,busy=false;
+<script type="importmap">
+{
+ "imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+ }
+}
+</script>
 
-function shoot(direction){
+<script type="module">
+import * as THREE from 'three';
+
+const container=document.getElementById('game');
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x8bb8c8);
+scene.fog=new THREE.Fog(0x8bb8c8,28,65);
+
+const camera=new THREE.PerspectiveCamera(
+ 48,container.clientWidth/container.clientHeight,0.1,100
+);
+camera.position.set(0,5.3,12);
+camera.lookAt(0,1,-6);
+
+const renderer=new THREE.WebGLRenderer({
+ antialias:true,alpha:false
+});
+renderer.setSize(container.clientWidth,container.clientHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.1;
+container.appendChild(renderer.domElement);
+
+// LIGHTING
+scene.add(new THREE.HemisphereLight(0xd8edff,0x29452b,2));
+
+const sun=new THREE.DirectionalLight(0xffffff,2.5);
+sun.position.set(-5,12,7);
+sun.castShadow=true;
+sun.shadow.mapSize.set(1024,1024);
+scene.add(sun);
+
+function material(color,roughness=.8){
+ return new THREE.MeshStandardMaterial({color,roughness});
+}
+
+// FIELD
+const grass=material(0x16733c);
+const field=new THREE.Mesh(
+ new THREE.PlaneGeometry(22,38),grass
+);
+field.rotation.x=-Math.PI/2;
+field.position.z=-5;
+field.receiveShadow=true;
+scene.add(field);
+
+// GRASS STRIPES
+for(let i=0;i<10;i++){
+ const stripe=new THREE.Mesh(
+  new THREE.PlaneGeometry(22,1.9),
+  material(i%2?0x196e3b:0x218448)
+ );
+ stripe.rotation.x=-Math.PI/2;
+ stripe.position.set(0,.012,-22+i*3.8);
+ scene.add(stripe);
+}
+
+// FIELD LINES
+function line(points,color=0xffffff){
+ const geo=new THREE.BufferGeometry().setFromPoints(
+  points.map(p=>new THREE.Vector3(...p))
+ );
+ const obj=new THREE.Line(geo,new THREE.LineBasicMaterial({color}));
+ scene.add(obj);
+}
+function rect(x1,x2,z1,z2){
+ line([[x1,.035,z1],[x2,.035,z1],[x2,.035,z2],
+ [x1,.035,z2],[x1,.035,z1]]);
+}
+rect(-10,10,-23,13);
+rect(-5,5,-18,-9);
+rect(-10,10,-23,-18);
+line([[-10,.035,-5],[10,.035,-5]]);
+const circle=new THREE.Mesh(
+ new THREE.RingGeometry(1.48,1.53,64),
+ new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide})
+);
+circle.rotation.x=-Math.PI/2;
+circle.position.set(0,.04,-5);
+scene.add(circle);
+
+// GOAL
+const white=material(0xffffff,.35);
+function post(x,y,z,r,h){
+ const obj=new THREE.Mesh(
+  new THREE.CylinderGeometry(r,r,h,12),white
+ );
+ obj.position.set(x,y,z);
+ obj.castShadow=true;
+ scene.add(obj);
+ return obj;
+}
+post(-3.7,1,-12, .10,2);
+post(3.7,1,-12,.10,2);
+const cross=new THREE.Mesh(
+ new THREE.CylinderGeometry(.10,.10,7.4,12),white
+);
+cross.rotation.z=Math.PI/2;
+cross.position.set(0,2,-12);
+cross.castShadow=true;
+scene.add(cross);
+
+// GOAL NET
+const netMat=new THREE.LineBasicMaterial({
+ color:0xd9e9dc,transparent:true,opacity:.5
+});
+for(let x=-3.6;x<=3.61;x+=.45){
+ const g=new THREE.BufferGeometry().setFromPoints([
+ new THREE.Vector3(x,0,-12),
+ new THREE.Vector3(x,.0,-10.3),
+ new THREE.Vector3(x,2,-10.3),
+ new THREE.Vector3(x,2,-12)
+ ]);
+ scene.add(new THREE.Line(g,netMat));
+}
+for(let y=.3;y<=2;y+=.35){
+ const g=new THREE.BufferGeometry().setFromPoints([
+ new THREE.Vector3(-3.7,y,-10.3),
+ new THREE.Vector3(3.7,y,-10.3)
+ ]);
+ scene.add(new THREE.Line(g,netMat));
+}
+
+// STADIUM STANDS
+const standMat=material(0x253b35);
+for(let side of [-1,1]){
+ const stand=new THREE.Mesh(
+  new THREE.BoxGeometry(5,3,32),standMat
+ );
+ stand.position.set(side*12,1.4,-5);
+ scene.add(stand);
+ for(let j=0;j<4;j++){
+  const seat=new THREE.Mesh(
+   new THREE.BoxGeometry(5,.18,32),
+   material(j%2?0x304d43:0x395b4d)
+  );
+  seat.position.set(side*12,2.2+j*.35,-5);
+  scene.add(seat);
+ }
+}
+
+// BALL TEXTURE
+const canvas=document.createElement('canvas');
+canvas.width=512;canvas.height=256;
+const ctx=canvas.getContext('2d');
+ctx.fillStyle='#f8f8f8';
+ctx.fillRect(0,0,512,256);
+ctx.fillStyle='#161616';
+for(let y=35;y<256;y+=85){
+ for(let x=35;x<512;x+=100){
+  ctx.beginPath();
+  for(let k=0;k<5;k++){
+   let a=k*Math.PI*2/5-Math.PI/2;
+   let px=x+22*Math.cos(a),py=y+22*Math.sin(a);
+   if(k===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+  }
+  ctx.closePath();ctx.fill();
+ }
+}
+const ballTexture=new THREE.CanvasTexture(canvas);
+ballTexture.colorSpace=THREE.SRGBColorSpace;
+
+const ball=new THREE.Mesh(
+ new THREE.SphereGeometry(.32,32,32),
+ new THREE.MeshStandardMaterial({
+  map:ballTexture,roughness:.55
+ })
+);
+ball.position.set(0,.34,5);
+ball.castShadow=true;
+scene.add(ball);
+
+// PLAYER
+function makePerson(x,z,shirt,keeper=false){
+ const group=new THREE.Group();
+ const skin=material(keeper?0xc88d65:0xd8a17b);
+ const clothes=material(shirt);
+ const shorts=material(keeper?0x142d55:0x182c24);
+ const socks=material(0xe9e9e9);
+
+ function part(geo,mat,x,y,z){
+  const m=new THREE.Mesh(geo,mat);
+  m.position.set(x,y,z);
+  m.castShadow=true;
+  group.add(m);
+  return m;
+ }
+
+ part(new THREE.CapsuleGeometry(.30,.65,5,10),clothes,0,1.2,0);
+ part(new THREE.SphereGeometry(.23,20,20),skin,0,1.95,0);
+ part(new THREE.SphereGeometry(.235,16,16),material(0x25201d),0,2.08,-.025);
+ part(new THREE.BoxGeometry(.48,.35,.32),shorts,0,.65,0);
+
+ const arms=[];
+ for(let s of [-1,1]){
+  const arm=part(new THREE.CapsuleGeometry(.09,.48,4,8),
+   clothes,s*.38,1.28,0);
+  arm.rotation.z=s*.25;
+  arms.push(arm);
+
+  const leg=part(new THREE.CapsuleGeometry(.105,.58,4,8),
+   socks,s*.15,.24,0);
+  leg.rotation.z=s*.04;
+ }
+ group.position.set(x,0,z);
+ scene.add(group);
+ return {group,arms};
+}
+
+const player=makePerson(0,7,0x1588dc);
+const keeper=makePerson(0,-11.25,0xe9a72e,true);
+
+// SHADOW UNDER BALL
+const shadow=new THREE.Mesh(
+ new THREE.CircleGeometry(.35,24),
+ new THREE.MeshBasicMaterial({color:0x102418,transparent:true,opacity:.45})
+);
+shadow.rotation.x=-Math.PI/2;
+shadow.position.set(0,.025,5);
+scene.add(shadow);
+
+// GAME LOGIC
+let score=0,tries=0,direction='center';
+let busy=false;
+
+window.choose=function(dir){
+ if(busy)return;
+ direction=dir;
+ document.getElementById('status').textContent=
+ 'اتجاه التسديد: '+(
+ dir==='left'?'يسار':dir==='right'?'يمين':'الوسط'
+ );
+};
+
+window.shoot=function(){
  if(busy)return;
  busy=true;
  tries++;
  document.getElementById('tries').textContent=tries;
+ document.getElementById('status').textContent='تسديدة قوية! ⚽';
 
- const ball=document.getElementById('ball');
- const pitch=document.getElementById('pitch');
+ const targetX=direction==='left'?-2.6:
+ direction==='right'?2.6:0;
 
- let positions={
-  left:'20%',center:'50%',right:'80%'
- };
+ const saved=Math.random()<.32;
+ const keeperX=saved?targetX+(Math.random()-.5)*.8:
+ (Math.random()-.5)*4.5;
 
- ball.style.left=positions[direction];
- ball.style.bottom='350px';
+ const start=ball.position.clone();
+ const startTime=performance.now();
+ const duration=1050;
 
- setTimeout(()=>{
-  let saved=Math.random()<0.35;
-  if(!saved){
-   score++;
-   document.getElementById('score').textContent=score;
-   document.getElementById('message').textContent='⚽ هدف رائع!';
+ keeper.group.position.x=0;
+
+ function animateShot(now){
+  const t=Math.min((now-startTime)/duration,1);
+  const smooth=t*t*(3-2*t);
+
+  ball.position.x=THREE.MathUtils.lerp(start.x,targetX,smooth);
+  ball.position.z=THREE.MathUtils.lerp(start.z,-12.1,smooth);
+  ball.position.y=.32+Math.sin(t*Math.PI)*2.5;
+  ball.rotation.x+=.15;
+  ball.rotation.z+=.12;
+
+  keeper.group.position.x=THREE.MathUtils.lerp(0,keeperX,smooth);
+  keeper.group.rotation.z=(saved?-.6:.15)*Math.sin(t*Math.PI);
+
+  if(t<1){
+   requestAnimationFrame(animateShot);
   }else{
-   document.getElementById('message').textContent='🧤 الحارس تصدى للكرة!';
-  }
-  setTimeout(()=>{
-   ball.style.left='50%';
-   ball.style.bottom='100px';
-   busy=false;
-  },700);
- },500);
-}
+   if(!saved){
+    score++;
+    document.getElementById('score').textContent=score;
+    document.getElementById('status').textContent='⚽ هدف رائع! أسطورة!';
+   }else{
+    document.getElementById('status').textContent='🧤 تصدى الحارس للكرة!';
+   }
 
-function resetGame(){
- score=0;tries=0;busy=false;
+   setTimeout(()=>{
+    ball.position.set(0,.34,5);
+    keeper.group.position.set(0,0,-11.25);
+    keeper.group.rotation.set(0,0,0);
+    busy=false;
+    document.getElementById('status').textContent='اختر اتجاه التسديد!';
+   },1100);
+  }
+ }
+ requestAnimationFrame(animateShot);
+};
+
+window.resetGame=function(){
+ if(busy)return;
+ score=0;tries=0;
  document.getElementById('score').textContent=0;
  document.getElementById('tries').textContent=0;
- document.getElementById('message').textContent='استعد للتسديد!';
- const ball=document.getElementById('ball');
- ball.style.left='50%';
- ball.style.bottom='100px';
+ document.getElementById('status').textContent='المباراة بدأت من جديد!';
+};
+
+// RESPONSIVE
+window.addEventListener('resize',()=>{
+ const w=container.clientWidth;
+ const h=container.clientHeight;
+ camera.aspect=w/h;
+ camera.updateProjectionMatrix();
+ renderer.setSize(w,h);
+});
+
+// RENDER
+function render(){
+ requestAnimationFrame(render);
+ renderer.render(scene,camera);
 }
+render();
 </script>
 </body>
 </html>
